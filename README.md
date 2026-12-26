@@ -10,19 +10,31 @@ There are 32 screws in the drawer. Another job has 10 set aside. The remaining 2
 
 ## Run a seven-day demo
 
-Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz) and [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
+Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz) and [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
 
 ```sh
-npx --yes https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz demo frame
-npx --yes https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz demo magnet
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz demo frame
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz demo magnet
 ```
 
 | Example | Fresh demo result | Input for plan_build | CAD files |
 |---|---|---|---|
-| Six card frames | Five complete sets. Two screws short. | [frame.json](examples/frame.json) | [Frame ZIP](https://workshop.nexteverything.io/downloads/frame-cad-0.1.1.zip) |
-| Four magnet holders | Three complete sets. One block magnet short. | [magnet.json](examples/magnet.json) | [Holder ZIP](https://workshop.nexteverything.io/downloads/magnet-cad-0.1.1.zip) |
+| Six card frames | Five complete sets. Two screws short. | [frame.json](examples/frame.json) | [Frame ZIP](https://workshop.nexteverything.io/downloads/frame-cad-0.2.0.zip) |
+| Four magnet holders | Three complete sets. One block magnet short. | [magnet.json](examples/magnet.json) | [Holder ZIP](https://workshop.nexteverything.io/downloads/magnet-cad-0.2.0.zip) |
 
 The holder needs two 10 × 3 × 2 mm magnets. Seven of the twelve in stock are available. The examples in this repository are direct planning requests using demo SKUs. The CAD projects describe requirements in physical units. Map those specifications to stock identifiers in your own workshop before planning.
+
+## Check your own parts
+
+[Plan a batch](https://workshop.nexteverything.io/start#my-parts) with your own inventory. Pick a project and quantity, then give your agent the request. You can point it at a local CSV, Excel workbook or text list.
+
+The [frame](examples/frame-stock.csv) and [magnet holder](examples/magnet-stock.csv) templates leave quantities blank. Enter the physical counts, including any units already reserved. Keep the filled file outside this repository. For Excel, use a single .xlsx sheet with values only and Python 3.9+.
+
+```sh
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz import /path/to/parts.csv
+```
+
+The client previews the rows locally. [Review and save](AGENT-INTEGRATION.md#bring-a-parts-list) to your own seven-day trial if you want to use these items for planning. Existing SKUs are skipped. Use the [own inventory MCP configuration](integrations/mcp-live.json) for this profile.
 
 ## Connect your agent
 
@@ -37,6 +49,10 @@ npx skills add NextRealStudio/next-workshop --skill next-workshop
 The skill provides instructions. The MCP connection provides the four tools. Once both are available, try a normal design request.
 
 > Check how many holders I can make with two 10 × 3 × 2 mm magnets each. Account for other projects and leave inventory unchanged.
+
+## Start with an OpenSCAD project
+
+The [magnetic badge](examples/badge/) combines screws, nuts, magnets and a shared tool. Its parts list, empty inventory template and six-copy plan use the same codes. You can try it from the [project ZIP](https://workshop.nexteverything.io/downloads/badge-cad-0.2.0.zip). Keep filled inventory sheets outside the project. Verify both magnet paths before fitting the cover.
 
 ## Check the shape separately
 

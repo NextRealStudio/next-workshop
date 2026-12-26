@@ -1,0 +1,9 @@
+{
+  "copies": 6,
+  "lines": [
+    { "sku": "M3-10", "units": 4 },
+    { "sku": "M3-N", "units": 4 },
+    { "sku": "MAG-10", "units": 2 },
+    { "sku": "BIT-25", "units": 1 }
+  ]
+}

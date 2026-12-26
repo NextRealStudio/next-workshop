@@ -4,7 +4,8 @@
       "command": "npx",
       "args": [
         "--yes",
-        "https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz",
+        "--ignore-scripts",
+        "https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz",
         "mcp",
         "--demo"
       ]

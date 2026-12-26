@@ -1,0 +1,7 @@
+sku,name,kind,units_per_badge,shared_units
+BASE,Printed base,print,1,0
+COVER,Printed full cover,print,1,0
+M3-10,M3 x 10 mm socket cap screw,part,4,0
+M3-N,M3 hex nut,part,4,0
+MAG-10,10 x 3 x 2 mm block magnet,part,2,0
+BIT-25,2.5 mm hex key,tool,0,1

@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "units": "mm",
+  "fixed": {
+    "stl": "badge-base.stl",
+    "sha256": "cc3996017c68602b21c5b826c888d4850e9bfdb57a2ffc5bd21b5bfeabea3214",
+    "translateMm": [
+      0,
+      0,
+      0
+    ]
+  },
+  "moving": {
+    "stl": "magnet-reference.stl",
+    "sha256": "96d1ff4629a0da7737567bb90d55dad677930696f7d82abb137a26325b171544",
+    "translateMm": [
+      -20,
+      0,
+      2
+    ]
+  },
+  "motion": {
+    "type": "linear",
+    "fromMm": [
+      0,
+      0,
+      5
+    ],
+    "intervals": 12,
+    "maxExtraSamples": 16
+  },
+  "minGapMm": 0.2,
+  "maxEndGapMm": 0.35
+}

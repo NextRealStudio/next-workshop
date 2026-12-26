@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "next-workshop": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--ignore-scripts",
+        "https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz",
+        "mcp"
+      ]
+    }
+  }
+}

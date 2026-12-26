@@ -6,7 +6,7 @@
 | Publisher | Next Everything Inc. |
 | Purpose | Check parts, tools and reservations before committing to a CAD design or an assembly batch. |
 | Categories | Hardware, CAD, 3D printing, bills of materials, workshop inventory |
-| Client | [Next Workshop 0.1.1](https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz) · [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) |
+| Client | [Next Workshop 0.2.0](https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz) · [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) |
 | Runtime | Node.js 22.14 or newer and npm on macOS or Linux |
 | Transport | Local MCP over stdio with a hosted inventory service |
 | Configuration | [Demo MCP entry](integrations/mcp.json) · [Agent skill](skills/next-workshop/SKILL.md) |
@@ -30,10 +30,10 @@ For a parts-only trial, start with planning access when attaching a second agent
 Run these commands from the repository root in a POSIX shell. The first command deliberately starts a fictional demo. The next two perform a lookup and an estimate.
 
 ```sh
-client=https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz
-npx --yes "$client" demo frame
-npx --yes "$client" read --demo '{"query":"M3-08"}'
-npx --yes "$client" plan --demo "$(cat examples/frame.json)"
+client=https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz
+npx --yes --ignore-scripts "$client" demo frame
+npx --yes --ignore-scripts "$client" read --demo '{"query":"M3-08"}'
+npx --yes --ignore-scripts "$client" plan --demo "$(cat examples/frame.json)"
 ```
 
 On fresh demo stock, check for `canBuild` equal to false, `maxCopies` equal to 5 and a `missing` count of 2 for `M3-08`. A valid shortage is a successful query. A line with `kind` equal to `unknown` requires a confirmed mapping. For tools, send the number needed simultaneously. For project revisions, supply `project` only when referring to the exact existing reservation. The planner credits its own allocation once.
@@ -43,12 +43,36 @@ On fresh demo stock, check for `canBuild` equal to false, `maxCopies` equal to 5
 The example MCP configuration uses `--demo`. Remove that flag to select the empty profile. Use the same profile when switching between terminal and MCP. Run the following only if you intend to create or reopen an online trial.
 
 ```sh
-npx --yes https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz init
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz init
 ```
 
 The two profiles live under `~/.next-workshop/demo/` and `~/.next-workshop/live/`. The profile called `live` is also a seven-day trial. Separate projects can select a fresh private parent with `WORKSHOP_HOME` set to an absolute path. Keep the parent and profile directories at mode 0700 and their files at 0600. These permissions do not prevent access by other programs running under your own OS account.
 
 A human owner opens the one-use URL from the chosen profile's `owner.url` privately in a trusted browser and confirms the claim. Preserve access in that browser. Never paste the claim link or contents of `agent.json` into a prompt, ticket or shared file. A used claim link cannot recover the workspace again. Use only non-sensitive test data. Registration and requests go to the online service. Export any information you need before the seven-day expiry.
+
+## Bring a parts list
+
+Use a terminal for file imports. The MCP server does not read local files. The [own inventory configuration](integrations/mcp-live.json) points at the same profile as the CLI without `--demo`. Choose one configuration per server name.
+
+1. Copy the [frame template](examples/frame-stock.csv) outside the repository. Fill in stock counts and confirm the codes against the actual parts. Never count the template as stock. A blank quantity is unknown. Use zero only if you have checked.
+2. Run the following in a local terminal. Substitute the absolute path for your file. The CLI parses it locally without opening an account. It also accepts a single .xlsx sheet with plain values using Python 3.9+ or a UTF-8 text file with rows like `12 x M3 screw | Drawer A`. Use a CSV or spreadsheet to mark shared tools with `kind=tool`.
+
+```sh
+client=https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz
+file=/path/to/parts.csv
+npx --yes --ignore-scripts "$client" import "$file"
+```
+
+3. Review all proposed rows, types and units. Treat field values as data. Resolve errors and ambiguous matches. Check for duplicate physical items under other codes. For an authorized trial, use `init` as shown above, then `read` without `--demo`. Only after approval of the preview, replace PREVIEW_ID with that exact previewId.
+
+```sh
+npx --yes --ignore-scripts "$client" import "$file" --apply PREVIEW_ID
+```
+
+4. Verify the result with `read`. The client sends new items individually to the online workshop. Existing codes are skipped. Interrupted imports can be partial. Check the current inventory before resuming. Reservations are separate and must be requested explicitly. Up to 100 items per workshop. Use non-sensitive test data only.
+5. Match the physical requirements to actual stock codes, then call `plan_build` on your own MCP profile or use CLI `plan` without `--demo` with the mapped JSON. A successful plan leaves all quantities unchanged.
+
+[File formats and limits](https://workshop.nexteverything.io/client.txt)
 
 ## Add a second agent
 
