@@ -12,7 +12,7 @@ Use the connected Next Workshop MCP server when available. Installing this skill
 Use the approved local CLI if installed. When the host permits downloading and running this Next Everything client, the following macOS or Linux example with Node 22.14+ checks for existing stock. The CLI uses the hosted service and the local identity. An unconfigured lookup returns NOT_REGISTERED.
 
 ```sh
-npx --yes --ignore-scripts https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz read '{"query":"M3-08"}'
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz read '{"query":"M3-08"}'
 ```
 
 Replace the example query with a relevant one. Use the same command prefix with `plan` and a JSON argument, or `change` for explicitly authorized edits. Pass JSON as a single safe argument, never interpolate inventory text into a shell command. Use `init` only for requested creation of an empty online trial. Use `demo frame` or `demo magnet` only for a requested fictional demo and add `--demo` on subsequent demo calls. Never substitute sample inventory for missing user data.

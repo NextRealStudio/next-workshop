@@ -6,13 +6,13 @@
 | Publisher | Next Everything Inc. |
 | Purpose | Check parts, tools and reservations before committing to a CAD design or an assembly batch. |
 | Categories | Hardware, CAD, 3D printing, bills of materials, workshop inventory |
-| Client | [Next Workshop 0.1.0](https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz) · [SHA-256 checksums](https://nexteverything-workshop.vercel.app/downloads/SHA256SUMS) |
+| Client | [Next Workshop 0.1.1](https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz) · [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) |
 | Runtime | Node.js 22.14 or newer and npm on macOS or Linux |
 | Transport | Local MCP over stdio with a hosted inventory service |
 | Configuration | [Demo MCP entry](integrations/mcp.json) · [Agent skill](skills/next-workshop/SKILL.md) |
-| Example tasks | [Six frames](https://nexteverything-workshop.vercel.app/start?example=frame) · [Four magnet holders](https://nexteverything-workshop.vercel.app/start?example=magnet) |
+| Example tasks | [Six frames](https://workshop.nexteverything.io/start?example=frame) · [Four magnet holders](https://workshop.nexteverything.io/start?example=magnet) |
 
-The host starts `npx` with separate arguments as shown in the configuration file. Merge only the `next-workshop` entry. Some clients use a different key for their server list. Keep the executable and arguments unchanged. Start with a trusted package and a private profile directory. The default origin is `https://nexteverything-workshop.vercel.app`.
+The host starts `npx` with separate arguments as shown in the configuration file. Merge only the `next-workshop` entry. Some clients use a different key for their server list. Keep the executable and arguments unchanged. Start with a trusted package and a private profile directory. The default origin is `https://workshop.nexteverything.io`.
 
 ## Four tools
 
@@ -30,7 +30,7 @@ For a parts-only trial, start with planning access when attaching a second agent
 Run these commands from the repository root in a POSIX shell. The first command deliberately starts a fictional demo. The next two perform a lookup and an estimate.
 
 ```sh
-client=https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz
+client=https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz
 npx --yes "$client" demo frame
 npx --yes "$client" read --demo '{"query":"M3-08"}'
 npx --yes "$client" plan --demo "$(cat examples/frame.json)"
@@ -43,7 +43,7 @@ On fresh demo stock, check for `canBuild` equal to false, `maxCopies` equal to 5
 The example MCP configuration uses `--demo`. Remove that flag to select the empty profile. Use the same profile when switching between terminal and MCP. Run the following only if you intend to create or reopen an online trial.
 
 ```sh
-npx --yes https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz init
+npx --yes https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz init
 ```
 
 The two profiles live under `~/.next-workshop/demo/` and `~/.next-workshop/live/`. The profile called `live` is also a seven-day trial. Separate projects can select a fresh private parent with `WORKSHOP_HOME` set to an absolute path. Keep the parent and profile directories at mode 0700 and their files at 0600. These permissions do not prevent access by other programs running under your own OS account.

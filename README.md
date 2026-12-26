@@ -2,7 +2,7 @@
 
 **Plan a build with the hardware you actually have.** Next Workshop helps a CAD agent check stock, account for other projects’ reservations and calculate how many complete assemblies you can make.
 
-[Try the frame example](https://nexteverything-workshop.vercel.app/start?example=frame) · [Try the magnet example](https://nexteverything-workshop.vercel.app/start?example=magnet) · [Agent integration](AGENT-INTEGRATION.md)
+[Try the frame example](https://workshop.nexteverything.io/start?example=frame) · [Try the magnet example](https://workshop.nexteverything.io/start?example=magnet) · [Agent integration](AGENT-INTEGRATION.md)
 
 > Can I build six card frames today? Each needs four M3 × 8 mm screws, four nuts and a shared hex key.
 
@@ -10,17 +10,17 @@ There are 32 screws in the drawer. Another job has 10 set aside. The remaining 2
 
 ## Run a seven-day demo
 
-Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz) and [SHA-256 checksums](https://nexteverything-workshop.vercel.app/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
+Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz) and [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
 
 ```sh
-npx --yes https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz demo frame
-npx --yes https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz demo magnet
+npx --yes https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz demo frame
+npx --yes https://workshop.nexteverything.io/downloads/next-workshop-0.1.1.tgz demo magnet
 ```
 
 | Example | Fresh demo result | Input for plan_build | CAD files |
 |---|---|---|---|
-| Six card frames | Five complete sets. Two screws short. | [frame.json](examples/frame.json) | [Frame ZIP](https://nexteverything-workshop.vercel.app/downloads/frame-cad.zip) |
-| Four magnet holders | Three complete sets. One block magnet short. | [magnet.json](examples/magnet.json) | [Holder ZIP](https://nexteverything-workshop.vercel.app/downloads/magnet-cad.zip) |
+| Six card frames | Five complete sets. Two screws short. | [frame.json](examples/frame.json) | [Frame ZIP](https://workshop.nexteverything.io/downloads/frame-cad-0.1.1.zip) |
+| Four magnet holders | Three complete sets. One block magnet short. | [magnet.json](examples/magnet.json) | [Holder ZIP](https://workshop.nexteverything.io/downloads/magnet-cad-0.1.1.zip) |
 
 The holder needs two 10 × 3 × 2 mm magnets. Seven of the twelve in stock are available. The examples in this repository are direct planning requests using demo SKUs. The CAD projects describe requirements in physical units. Map those specifications to stock identifiers in your own workshop before planning.
 
@@ -44,6 +44,6 @@ If the only available magnet is longer, the holder may need a wider pocket. For 
 
 ## Owner access and data
 
-The public pilot is free for 90 days. Each workspace lasts seven days from registration, even after the owner links it. [Data and access limits](https://nexteverything-workshop.vercel.app/start#privacy). Use non-sensitive test data. Registration and operations send data to the hosted service. A human owner can privately open the one-time link in `~/.next-workshop/demo/owner.url` to claim the demo. Keep that file and `agent.json` out of chat, source control and shared folders. The [integration guide](AGENT-INTEGRATION.md) covers an empty trial, additional agents and inventory changes.
+The public pilot is free for 90 days. Each workspace lasts seven days from registration, even after the owner links it. [Data and access limits](https://workshop.nexteverything.io/start#privacy). Use non-sensitive test data. Registration and operations send data to the hosted service. A human owner can privately open the one-time link in `~/.next-workshop/demo/owner.url` to claim the demo. Keep that file and `agent.json` out of chat, source control and shared folders. The [integration guide](AGENT-INTEGRATION.md) covers an empty trial, additional agents and inventory changes.
 
 © Next Everything Inc. These materials help users configure and use the Next Workshop client. This repository contains the guides, skill and examples.
