@@ -6,7 +6,7 @@
 | Publisher | Next Everything Inc. |
 | Purpose | Check parts, tools and reservations before committing to a CAD design or an assembly batch. |
 | Categories | Hardware, CAD, 3D printing, bills of materials, workshop inventory |
-| Client | [Next Workshop 0.2.0](https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz) · [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) |
+| Client | [Next Workshop 0.3.0](https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz) · [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) |
 | Runtime | Node.js 22.14 or newer and npm on macOS or Linux |
 | Transport | Local MCP over stdio with a hosted inventory service |
 | Configuration | [Demo MCP entry](integrations/mcp.json) · [Agent skill](skills/next-workshop/SKILL.md) |
@@ -30,7 +30,7 @@ For a parts-only trial, start with planning access when attaching a second agent
 Run these commands from the repository root in a POSIX shell. The first command deliberately starts a fictional demo. The next two perform a lookup and an estimate.
 
 ```sh
-client=https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz
+client=https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz
 npx --yes --ignore-scripts "$client" demo frame
 npx --yes --ignore-scripts "$client" read --demo '{"query":"M3-08"}'
 npx --yes --ignore-scripts "$client" plan --demo "$(cat examples/frame.json)"
@@ -43,7 +43,7 @@ On fresh demo stock, check for `canBuild` equal to false, `maxCopies` equal to 5
 The example MCP configuration uses `--demo`. Remove that flag to select the empty profile. Use the same profile when switching between terminal and MCP. Run the following only if you intend to create or reopen an online trial.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz init
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz init
 ```
 
 The two profiles live under `~/.next-workshop/demo/` and `~/.next-workshop/live/`. The profile called `live` is also a seven-day trial. Separate projects can select a fresh private parent with `WORKSHOP_HOME` set to an absolute path. Keep the parent and profile directories at mode 0700 and their files at 0600. These permissions do not prevent access by other programs running under your own OS account.
@@ -58,7 +58,7 @@ Use a terminal for file imports. The MCP server does not read local files. The [
 2. Run the following in a local terminal. Substitute the absolute path for your file. The CLI parses it locally without opening an account. It also accepts a single .xlsx sheet with plain values using Python 3.9+ or a UTF-8 text file with rows like `12 x M3 screw | Drawer A`. Use a CSV or spreadsheet to mark shared tools with `kind=tool`.
 
 ```sh
-client=https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz
+client=https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz
 file=/path/to/parts.csv
 npx --yes --ignore-scripts "$client" import "$file"
 ```
@@ -73,6 +73,21 @@ npx --yes --ignore-scripts "$client" import "$file" --apply PREVIEW_ID
 5. Match the physical requirements to actual stock codes, then call `plan_build` on your own MCP profile or use CLI `plan` without `--demo` with the mapped JSON. A successful plan leaves all quantities unchanged.
 
 [File formats and limits](https://workshop.nexteverything.io/client.txt)
+
+## From a photo to a reusable component
+
+Give a vision-capable agent an overview plus any close-ups. The [photo instructions](https://workshop.nexteverything.io/start#photos) are available in English and Polish. Confirm the proposed counts, tool types and ambiguous labels. Use an optional location like `Cabinet B / 03`. For one SKU in two bins, use separate codes with independent counts. Check for existing stock before adding a new item. Never assume a photographed component is loose if it is still installed.
+
+Use the [client reference](https://workshop.nexteverything.io/client.txt) for the full input format. Each line below is an example of the `operation` field for one confirmed event. Supply a current `expectedVersion` and a distinct `requestId` for each change. These examples assume an existing component code and an authorized editor.
+
+| What happened | Operation |
+|---|---|
+| Bought six units, four for Scout | `{"action":"order","orderId":"Batch-A","sku":"SERVO-9G","quantity":6,"allocated":4,"project":"Scout"}` |
+| All six arrived | `{"action":"receive","orderId":"Batch-A","sku":"SERVO-9G"}` |
+| Installed four units in Scout | `{"action":"install","project":"Scout","sku":"SERVO-9G","quantity":4}` |
+| Removed and checked two for reuse | `{"action":"recover","project":"Scout","sku":"SERVO-9G","quantity":2}` |
+
+With an empty starting shelf, two units are still in Scout and four are now available. Use a private order alias. An offer, search or cart is never evidence of a purchase. Receipt and cancellation apply to a complete line. Split known shipments into separate lines with distinct aliases. Use `assemble` to install all reserved parts for one project and release its tools, or `install` for a single part type. Use `consume` for irreversible consumption. A project can be searched with `read_workshop` even after installation. Check the exact project names in results.
 
 ## Add a second agent
 

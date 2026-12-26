@@ -10,7 +10,7 @@ How many badges can you assemble after other projects take their share? Can both
 2. To preview that copy with [Next Workshop](https://github.com/NextRealStudio/next-workshop), review the package first. With Node.js 22.14+ and npm, this command downloads the client if needed and parses the file locally. It does not create an account or upload stock.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz import /path/to/filled-stock.csv
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz import /path/to/filled-stock.csv
 ```
 
 3. Preview does not populate a workspace. For an existing authorized workspace, confirm its stock and reservations, match the SKUs and verify that `BIT-25` is a tool. Send the contents of `plan.json` as the arguments to `plan_build`, or run the installed CLI from this directory. The request sends the plan online. It does not reserve or consume anything.

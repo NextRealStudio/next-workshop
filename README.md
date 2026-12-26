@@ -8,19 +8,27 @@
 
 There are 32 screws in the drawer. Another job has 10 set aside. The remaining 22 cover **five frames** with two screws left over. To finish the sixth, get **two more screws**. One hex key serves the whole batch when you work at one station.
 
+## Start with a drawer
+
+Take a photo of one drawer. Add close-ups of labels and tell your AI agent which views overlap. [Copy the photo request](https://workshop.nexteverything.io/start#photos) and attach the photos to your agent. Review the proposed list once. Your vision provider sees the attachments. Workshop receives structured stock data only. Location labels are optional.
+
+> These are the same six servos in two photos. The screwdriver is a shared tool. Save new items in Drawer B3 after I review them. Check for matches first.
+
+[Track orders and builds](https://workshop.nexteverything.io/start#orders) as you go. An agent with permission can record a purchase from a confirmation. It can show what is in transit, how much is already promised and which parts are inside older builds. Parts are counted back in stock after a confirmed recovery. The pilot has no checkout and does not monitor mail in the background. Use non-sensitive test data. Save a private export before the seven-day expiry.
+
 ## Run a seven-day demo
 
-Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz) and [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
+Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz) and [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz demo frame
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz demo magnet
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz demo frame
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz demo magnet
 ```
 
 | Example | Fresh demo result | Input for plan_build | CAD files |
 |---|---|---|---|
-| Six card frames | Five complete sets. Two screws short. | [frame.json](examples/frame.json) | [Frame ZIP](https://workshop.nexteverything.io/downloads/frame-cad-0.2.0.zip) |
-| Four magnet holders | Three complete sets. One block magnet short. | [magnet.json](examples/magnet.json) | [Holder ZIP](https://workshop.nexteverything.io/downloads/magnet-cad-0.2.0.zip) |
+| Six card frames | Five complete sets. Two screws short. | [frame.json](examples/frame.json) | [Frame ZIP](https://workshop.nexteverything.io/downloads/frame-cad-0.3.0.zip) |
+| Four magnet holders | Three complete sets. One block magnet short. | [magnet.json](examples/magnet.json) | [Holder ZIP](https://workshop.nexteverything.io/downloads/magnet-cad-0.3.0.zip) |
 
 The holder needs two 10 × 3 × 2 mm magnets. Seven of the twelve in stock are available. The examples in this repository are direct planning requests using demo SKUs. The CAD projects describe requirements in physical units. Map those specifications to stock identifiers in your own workshop before planning.
 
@@ -31,7 +39,7 @@ The holder needs two 10 × 3 × 2 mm magnets. Seven of the twelve in stock are a
 The [frame](examples/frame-stock.csv) and [magnet holder](examples/magnet-stock.csv) templates leave quantities blank. Enter the physical counts, including any units already reserved. Keep the filled file outside this repository. For Excel, use a single .xlsx sheet with values only and Python 3.9+.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.2.0.tgz import /path/to/parts.csv
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz import /path/to/parts.csv
 ```
 
 The client previews the rows locally. [Review and save](AGENT-INTEGRATION.md#bring-a-parts-list) to your own seven-day trial if you want to use these items for planning. Existing SKUs are skipped. Use the [own inventory MCP configuration](integrations/mcp-live.json) for this profile.
@@ -52,7 +60,7 @@ The skill provides instructions. The MCP connection provides the four tools. Onc
 
 ## Start with an OpenSCAD project
 
-The [magnetic badge](examples/badge/) combines screws, nuts, magnets and a shared tool. Its parts list, empty inventory template and six-copy plan use the same codes. You can try it from the [project ZIP](https://workshop.nexteverything.io/downloads/badge-cad-0.2.0.zip). Keep filled inventory sheets outside the project. Verify both magnet paths before fitting the cover.
+The [magnetic badge](examples/badge/) combines screws, nuts, magnets and a shared tool. Its parts list, empty inventory template and six-copy plan use the same codes. You can try it from the [project ZIP](https://workshop.nexteverything.io/downloads/badge-cad-0.3.0.zip). Keep filled inventory sheets outside the project. Verify both magnet paths before fitting the cover.
 
 ## Check the shape separately
 
