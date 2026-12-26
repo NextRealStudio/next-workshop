@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "next-workshop": {
+      "command": "npx",
+      "args": [
+        "--yes",
+        "https://nexteverything-workshop.vercel.app/downloads/next-workshop-0.1.0.tgz",
+        "mcp",
+        "--demo"
+      ]
+    }
+  }
+}
