@@ -1,0 +1,61 @@
+{
+  "demo": true,
+  "version": 1,
+  "items": [
+    {
+      "sku": "BRACKET-KIT",
+      "name": "BRACKET-KIT",
+      "kind": "part",
+      "category": "hardware",
+      "quantity": 1,
+      "minimum": 0,
+      "reserved": 0,
+      "available": 1,
+      "incoming": 0,
+      "incomingFree": 0,
+      "installed": 0
+    },
+    {
+      "sku": "PLATE-40",
+      "name": "PLATE-40",
+      "kind": "part",
+      "category": "hardware",
+      "quantity": 4,
+      "minimum": 0,
+      "reserved": 0,
+      "available": 4,
+      "incoming": 0,
+      "incomingFree": 0,
+      "installed": 0
+    },
+    {
+      "sku": "SCREW-M3X12-5",
+      "name": "SCREW-M3X12-5",
+      "kind": "part",
+      "category": "hardware",
+      "quantity": 5,
+      "minimum": 0,
+      "reserved": 0,
+      "available": 5,
+      "incoming": 0,
+      "incomingFree": 0,
+      "installed": 0
+    },
+    {
+      "sku": "BEAM-120",
+      "name": "BEAM-120",
+      "kind": "part",
+      "category": "hardware",
+      "quantity": 1,
+      "minimum": 0,
+      "reserved": 0,
+      "available": 1,
+      "incoming": 0,
+      "incomingFree": 0,
+      "installed": 0
+    }
+  ],
+  "orders": [],
+  "reservations": [],
+  "installed": []
+}

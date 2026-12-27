@@ -1,0 +1,20 @@
+[
+  {
+    "vendor": "Maker",
+    "sku": "F-10",
+    "item_in_sku": "nut",
+    "workshop": "NUT"
+  },
+  {
+    "vendor": "Other",
+    "sku": "F-10",
+    "item_in_sku": null,
+    "workshop": "PIN"
+  },
+  {
+    "vendor": "Maker",
+    "sku": "F-10",
+    "item_in_sku": "screw",
+    "workshop": "BOLT"
+  }
+]

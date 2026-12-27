@@ -21,6 +21,10 @@ Replace the example query with a relevant one. Use the same command prefix with 
 
 If the host requires setup, show the [integration guide](https://github.com/NextRealStudio/next-workshop/blob/main/AGENT-INTEGRATION.md). Keep the original file and credentials private.
 
+## PartCAD bills of materials
+
+For a PartCAD Build vs Buy comparison or a `pc bom --json` export, see the [adapter guide](https://github.com/NextRealStudio/next-workshop/blob/main/examples/partcad-frame/AGENT.md). Use a trusted local copy when available. Check vendor, SKU, item within the kit and pack size. Send only verified piece counts to `plan_build`. Compare alternatives at the same inventory version. Round shortages to supplier packs after accounting for available stock and confirmed incoming quantities.
+
 ## Inventory from photos
 
 [Photo guide](https://workshop.nexteverything.io/start#photos) · [Orders and projects](https://workshop.nexteverything.io/start#orders) · [CLI reference](https://workshop.nexteverything.io/client.txt)

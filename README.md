@@ -8,6 +8,12 @@
 
 There are 32 screws in the drawer. Another job has 10 set aside. The remaining 22 cover **five frames** with two screws left over. To finish the sixth, get **two more screws**. One hex key serves the whole batch when you work at one station.
 
+## Compare PartCAD build and buy options
+
+[Run the PartCAD example](examples/partcad-frame/) · [Download the adapter ZIP](https://github.com/NextRealStudio/next-workshop/releases/download/partcad-v0.1.0/partcad-frame-demo.zip) · [Instructions for agents](examples/partcad-frame/AGENT.md)
+
+In the PartCAD example, building two brackets takes ten screws. With five on hand, setting aside one screw for another job doubles the order from one bag to two. Run `python3 frame.py` in the example folder to see why. The example uses fictional stock and runs offline. For your own build, pass a `pc bom --json` export to the adapter and plan against a local snapshot or an existing Workshop profile.
+
 ## Start with a drawer
 
 Take a photo of one drawer. Add close-ups of labels and tell your AI agent which views overlap. [Copy the photo request](https://workshop.nexteverything.io/start#photos) and attach the photos to your agent. Review the proposed list once. Your vision provider sees the attachments. Workshop receives structured stock data only. Location labels are optional.

@@ -1,0 +1,24 @@
+{
+  "assembly": "//:frame",
+  "items": [
+    {
+      "vendor": "acme",
+      "sku": "BEAM-120",
+      "count": 1,
+      "count_per_sku": 1
+    },
+    {
+      "vendor": "acme",
+      "sku": "BRACKET-KIT",
+      "count": 2,
+      "count_per_sku": 1
+    },
+    {
+      "vendor": "acme",
+      "sku": "SCREW-M3X12-5",
+      "count": 2,
+      "count_per_sku": 5
+    }
+  ],
+  "total": 5
+}

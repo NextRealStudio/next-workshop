@@ -1,0 +1,40 @@
+{
+    "assembly": "//:mount",
+    "items": [
+        {
+            "name": "//:nut",
+            "kind": "part",
+            "count": 4,
+            "desc": null,
+            "vendor": "Maker",
+            "sku": "F-10",
+            "count_per_sku": 4,
+            "item_in_sku": "nut",
+            "cmf": null
+        },
+        {
+            "name": "//:pin",
+            "kind": "part",
+            "count": 1,
+            "desc": null,
+            "vendor": "Other",
+            "sku": "F-10",
+            "count_per_sku": 1,
+            "item_in_sku": null,
+            "cmf": null
+        },
+        {
+            "name": "//:screw",
+            "kind": "part",
+            "count": 4,
+            "desc": null,
+            "vendor": "Maker",
+            "sku": "F-10",
+            "count_per_sku": 6,
+            "item_in_sku": "screw",
+            "cmf": null
+        }
+    ],
+    "total": 9,
+    "totalSoftware": 0
+}

@@ -1,0 +1,9 @@
+{
+  "assembly": "//:card_frame_demo",
+  "items": [
+    {"vendor": "Sample", "sku": "M3-08", "count": 4, "count_per_sku": 5},
+    {"vendor": "Sample", "sku": "M3-N", "count": 4, "count_per_sku": 10},
+    {"vendor": "Sample", "sku": "BIT-25", "count": 1, "count_per_sku": 1}
+  ],
+  "total": 9
+}

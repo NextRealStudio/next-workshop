@@ -1,0 +1,72 @@
+{
+  "demo": true,
+  "version": 1,
+  "items": [
+    {
+      "sku": "NUT",
+      "name": "NUT",
+      "kind": "part",
+      "category": "hardware",
+      "quantity": 2,
+      "minimum": 0,
+      "reserved": 0,
+      "available": 2,
+      "incoming": 3,
+      "incomingFree": 2,
+      "installed": 0
+    },
+    {
+      "sku": "PIN",
+      "name": "PIN",
+      "kind": "part",
+      "category": "hardware",
+      "quantity": 2,
+      "minimum": 0,
+      "reserved": 0,
+      "available": 2,
+      "incoming": 0,
+      "incomingFree": 0,
+      "installed": 0
+    },
+    {
+      "sku": "BOLT",
+      "name": "BOLT",
+      "kind": "part",
+      "category": "hardware",
+      "quantity": 3,
+      "minimum": 0,
+      "reserved": 1,
+      "available": 2,
+      "incoming": 0,
+      "incomingFree": 0,
+      "installed": 2
+    }
+  ],
+  "orders": [
+    {
+      "orderId": "Sample",
+      "sku": "NUT",
+      "quantity": 3,
+      "allocated": 1,
+      "project": "Other"
+    }
+  ],
+  "reservations": [
+    {
+      "project": "Other",
+      "lines": [
+        {
+          "sku": "BOLT",
+          "required": 1
+        }
+      ]
+    }
+  ],
+  "installed": [
+    {
+      "project": "Old mount",
+      "sku": "BOLT",
+      "quantity": 2
+    }
+  ]
+}

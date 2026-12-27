@@ -25,6 +25,10 @@ The host starts `npx` with separate arguments as shown in the configuration file
 
 For a parts-only trial, start with planning access when attaching a second agent. The server remains the authority for access. Hosts should confirm writes when the user has not already authorized them.
 
+## Plan from a PartCAD BOM
+
+Start with the [PartCAD adapter](examples/partcad-frame/AGENT.md). Map supplier codes to Workshop items, then use `--request` to prepare arguments for `plan_build`. Pass the result back with `--result` to calculate supplier packs. The adapter can also compare two BOMs against one local export. The PartCAD bracket example and the six-card-frame demo below use different inventories.
+
 ## Reproduce the frame calculation
 
 Run these commands from the repository root in a POSIX shell. The first command deliberately starts a fictional demo. The next two perform a lookup and an estimate.
