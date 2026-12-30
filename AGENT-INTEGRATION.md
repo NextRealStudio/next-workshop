@@ -6,7 +6,7 @@
 | Publisher | Next Everything Inc. |
 | Purpose | Check parts, tools and reservations before committing to a CAD design or an assembly batch. |
 | Categories | Hardware, CAD, 3D printing, bills of materials, workshop inventory |
-| Client | [Next Workshop 0.3.0](https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz) · [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) |
+| Client | [Next Workshop 0.4.0](https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz) · [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) |
 | Runtime | Node.js 22.14 or newer and npm on macOS or Linux |
 | Transport | Local MCP over stdio with a hosted inventory service |
 | Configuration | [Demo MCP entry](integrations/mcp.json) · [Agent skill](skills/next-workshop/SKILL.md) |
@@ -34,7 +34,7 @@ Start with the [PartCAD adapter](examples/partcad-frame/AGENT.md). Map supplier 
 Run these commands from the repository root in a POSIX shell. The first command deliberately starts a fictional demo. The next two perform a lookup and an estimate.
 
 ```sh
-client=https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz
+client=https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz
 npx --yes --ignore-scripts "$client" demo frame
 npx --yes --ignore-scripts "$client" read --demo '{"query":"M3-08"}'
 npx --yes --ignore-scripts "$client" plan --demo "$(cat examples/frame.json)"
@@ -63,7 +63,7 @@ For a partly assembled build, plan only the quantity still to install. If 3 out 
 The example MCP configuration uses `--demo`. Remove that flag to select the empty profile. Use the same profile when switching between terminal and MCP. Run the following only if you intend to create or reopen an online trial.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz init
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz init
 ```
 
 The two profiles live under `~/.next-workshop/demo/` and `~/.next-workshop/live/`. The profile called `live` is also a seven-day trial. Separate projects can select a fresh private parent with `WORKSHOP_HOME` set to an absolute path. Keep the parent and profile directories at mode 0700 and their files at 0600. These permissions do not prevent access by other programs running under your own OS account.
@@ -78,7 +78,7 @@ Use a terminal for file imports. The MCP server does not read local files. The [
 2. Run the following in a local terminal. Substitute the absolute path for your file. The CLI parses it locally without opening an account. It also accepts a single .xlsx sheet with plain values using Python 3.9+ or a UTF-8 text file with rows like `12 x M3 screw | Drawer A`. Use a CSV or spreadsheet to mark shared tools with `kind=tool`.
 
 ```sh
-client=https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz
+client=https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz
 file=/path/to/parts.csv
 npx --yes --ignore-scripts "$client" import "$file"
 ```
@@ -128,3 +128,18 @@ For `change_workshop` or the CLI `change` command, include the current `expected
 After a lost response, repeat only the exact request with its original ID. Keep planning separate from physical verification. For assembly geometry, consult the full ZIP in [Print Check 0.5.0-beta.1](https://github.com/NextRealStudio/print-check/releases/tag/v0.5.0-beta.1).
 
 © Next Everything Inc. For use with the Next Workshop client.
+
+## Save shopping preferences
+
+[Set up your profile](https://workshop.nexteverything.io/shopping) and [compare delivered prices](https://workshop.nexteverything.io/cart). A browser profile stays in that browser until removed or its site data is cleared. For local agents on macOS and Linux, run the editor below in your own terminal. Open the private address it prints within 15 minutes. Keep that address out of chat. The editor saves directly to this computer.
+
+```sh
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz shopping edit
+```
+
+Local agents share preferences within the same OS account and Workshop home. This feature is independent of the seven-day pilot. No account or network is needed after installation. Browser and agent profiles are separate. To transfer preferences, download the profile and import it in the other editor. Delete copies you no longer need. Never provide an address, login, card or key.
+
+- Use `next-workshop shopping show` or non-demo MCP `read_shopping_profile` only for authorized shopping work. No file is created by a lookup. The file is stored in the user's private Workshop home, outside demo and live credentials.
+- With explicit permission, use `next-workshop shopping save workshop-shopping.json` for first setup. For replacement append the current revision. MCP `save_shopping_profile` takes the entire `profile` plus `expectedRevision`. Merge unchanged settings first. Stop and re-read on conflict. Use `next-workshop shopping clear REVISION` to remove local preferences when asked.
+- Valid fields are a two-letter `destination`, verified `memberships` for PL, exact `preferredSellers`, allowed `deliveryMethods` (locker, point, courier) and `maxDeliveryDays` in calendar days. Leave unconfirmed benefits unset. No subscription is bought or renewed.
+- The [Next Everything cart skill](https://github.com/NextEverything/skills) reads the same local profile. Store preferences break price ties. Allowed methods and deadlines filter offers. Use confirmed delivery estimates including dispatch time. Never book forecasts or order automatically.

@@ -8,6 +8,21 @@
 
 There are 32 screws in the drawer. Another job has 10 set aside. The remaining 22 cover **five frames** with two screws left over. To finish the sixth, get **two more screws**. One hex key serves the whole batch when you work at one station.
 
+## Save shopping preferences
+
+[Set up your profile](https://workshop.nexteverything.io/shopping) and [compare delivered prices](https://workshop.nexteverything.io/cart). A browser profile stays in that browser until removed or its site data is cleared. For local agents on macOS and Linux, run the editor below in your own terminal. Open the private address it prints within 15 minutes. Keep that address out of chat. The editor saves directly to this computer.
+
+```sh
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz shopping edit
+```
+
+Local agents share preferences within the same OS account and Workshop home. This feature is independent of the seven-day pilot. No account or network is needed after installation. Browser and agent profiles are separate. To transfer preferences, download the profile and import it in the other editor. Delete copies you no longer need. Never provide an address, login, card or key.
+
+- Use `next-workshop shopping show` or non-demo MCP `read_shopping_profile` only for authorized shopping work. No file is created by a lookup. The file is stored in the user's private Workshop home, outside demo and live credentials.
+- With explicit permission, use `next-workshop shopping save workshop-shopping.json` for first setup. For replacement append the current revision. MCP `save_shopping_profile` takes the entire `profile` plus `expectedRevision`. Merge unchanged settings first. Stop and re-read on conflict. Use `next-workshop shopping clear REVISION` to remove local preferences when asked.
+- Valid fields are a two-letter `destination`, verified `memberships` for PL, exact `preferredSellers`, allowed `deliveryMethods` (locker, point, courier) and `maxDeliveryDays` in calendar days. Leave unconfirmed benefits unset. No subscription is bought or renewed.
+- The [Next Everything cart skill](https://github.com/NextEverything/skills) reads the same local profile. Store preferences break price ties. Allowed methods and deadlines filter offers. Use confirmed delivery estimates including dispatch time. Never book forecasts or order automatically.
+
 ## Compare PartCAD build and buy options
 
 [Run the PartCAD example](examples/partcad-frame/) · [Download the adapter ZIP](https://github.com/NextRealStudio/next-workshop/releases/download/partcad-v0.1.0/partcad-frame-demo.zip) · [Instructions for agents](examples/partcad-frame/AGENT.md)
@@ -24,11 +39,11 @@ Take a photo of one drawer. Add close-ups of labels and tell your AI agent which
 
 ## Run a seven-day demo
 
-Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz) and [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
+Use Node.js 22.14 or newer and npm on macOS or Linux. Review the [versioned client](https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz) and [SHA-256 checksums](https://workshop.nexteverything.io/downloads/SHA256SUMS) before running downloaded software. Both commands explicitly create or reopen the same private online demo on this profile. They plan against fictional stock and leave quantities unchanged.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz demo frame
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz demo magnet
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz demo frame
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz demo magnet
 ```
 
 | Example | Fresh demo result | Input for plan_build | CAD files |
@@ -45,7 +60,7 @@ The holder needs two 10 × 3 × 2 mm magnets. Seven of the twelve in stock are a
 The [frame](examples/frame-stock.csv) and [magnet holder](examples/magnet-stock.csv) templates leave quantities blank. Enter the physical counts, including any units already reserved. Keep the filled file outside this repository. For Excel, use a single .xlsx sheet with values only and Python 3.9+.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz import /path/to/parts.csv
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz import /path/to/parts.csv
 ```
 
 The client previews the rows locally. [Review and save](AGENT-INTEGRATION.md#bring-a-parts-list) to your own seven-day trial if you want to use these items for planning. Existing SKUs are skipped. Use the [own inventory MCP configuration](integrations/mcp-live.json) for this profile.

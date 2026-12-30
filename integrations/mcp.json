@@ -5,7 +5,7 @@
       "args": [
         "--yes",
         "--ignore-scripts",
-        "https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz",
+        "https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz",
         "mcp",
         "--demo"
       ]

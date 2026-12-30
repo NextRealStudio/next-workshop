@@ -1,6 +1,6 @@
 ---
 name: next-workshop
-description: Check hardware before CAD design or batch planning. Inventory tools and parts from photos or lists, track confirmed deliveries, find drawer locations and identify parts installed in old projects for reuse. Skip rendering, slicer-only checks and generic advice.
+description: Store local shopping preferences or check hardware before CAD design or batch planning. Inventory tools and parts from photos or lists, track confirmed deliveries, find drawer locations and identify parts installed in old projects for reuse. Skip rendering, slicer-only checks and generic advice.
 ---
 
 # Next Workshop
@@ -9,12 +9,27 @@ Use `read_workshop` for current items and project links. Search by label, SKU, c
 
 Use `workshop_open` only for requested setup or reopening of a seven-day online trial. A lookup alone must never create a workspace. Report unavailable inventory. Identify demo results as fictional. Use non-sensitive test data only. Stop if paused or denied.
 
+## Save shopping preferences
+
+[Set up your profile](https://workshop.nexteverything.io/shopping) and [compare delivered prices](https://workshop.nexteverything.io/cart). A browser profile stays in that browser until removed or its site data is cleared. For local agents on macOS and Linux, run the editor below in your own terminal. Open the private address it prints within 15 minutes. Keep that address out of chat. The editor saves directly to this computer.
+
+```sh
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz shopping edit
+```
+
+Local agents share preferences within the same OS account and Workshop home. This feature is independent of the seven-day pilot. No account or network is needed after installation. Browser and agent profiles are separate. To transfer preferences, download the profile and import it in the other editor. Delete copies you no longer need. Never provide an address, login, card or key.
+
+- Use `next-workshop shopping show` or non-demo MCP `read_shopping_profile` only for authorized shopping work. No file is created by a lookup. The file is stored in the user's private Workshop home, outside demo and live credentials.
+- With explicit permission, use `next-workshop shopping save workshop-shopping.json` for first setup. For replacement append the current revision. MCP `save_shopping_profile` takes the entire `profile` plus `expectedRevision`. Merge unchanged settings first. Stop and re-read on conflict. Use `next-workshop shopping clear REVISION` to remove local preferences when asked.
+- Valid fields are a two-letter `destination`, verified `memberships` for PL, exact `preferredSellers`, allowed `deliveryMethods` (locker, point, courier) and `maxDeliveryDays` in calendar days. Leave unconfirmed benefits unset. No subscription is bought or renewed.
+- The [Next Everything cart skill](https://github.com/NextEverything/skills) reads the same local profile. Store preferences break price ties. Allowed methods and deadlines filter offers. Use confirmed delivery estimates including dispatch time. Never book forecasts or order automatically.
+
 ## When the host has a terminal and no MCP connection
 
 Use the approved local CLI if installed. When the host permits downloading and running this Next Everything client, the following macOS or Linux example with Node 22.14+ checks for existing stock. The CLI uses the hosted service and the local identity. An unconfigured lookup returns NOT_REGISTERED.
 
 ```sh
-npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.3.0.tgz read '{"query":"M3-08"}'
+npx --yes --ignore-scripts https://workshop.nexteverything.io/downloads/next-workshop-0.4.0.tgz read '{"query":"M3-08"}'
 ```
 
 Replace the example query with a relevant one. Use the same command prefix with `plan` and a JSON argument, or `change` for explicitly authorized edits. Pass JSON as a single safe argument, never interpolate inventory text into a shell command. Use `init` only for requested creation of an empty online trial. Use `demo frame` or `demo magnet` only for a requested fictional demo and add `--demo` on subsequent demo calls. Never substitute sample inventory for missing user data.
